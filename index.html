@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="孙路胜的个人名片">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='90' font-size='80' fill='%235E8BFF'>S</text></svg>">
+
+  <title>孙路胜 | 个人名片</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root {
+      --color-bg-card: #121212;
+      --color-bg-body: #0a0a0a;
+      --color-text-primary: #ffffff;
+      --color-text-secondary: #cccccc;
+      --color-accent: #5E8BFF;
+      --color-hover-bg: rgba(94, 139, 255, 0.15);
+      --color-hover-border: rgba(94, 139, 255, 0.5);
+
+      --spacing-xs: 4px;
+      --spacing-sm: 12px;
+      --spacing-md: 20px;
+      --spacing-lg: 28px;
+
+      --transition-base: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* ========== 动态背景容器 ========== */
+    .bg-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: var(--color-bg-body);
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    /* 粒子样式 */
+    .particle {
+      position: absolute;
+      background-color: rgba(94, 139, 255, 0.3);
+      border: 1px solid rgba(130, 170, 255, 0.5);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: float linear infinite;
+    }
+
+    /* 粒子浮动动画 */
+    @keyframes float {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 1;
+      }
+      85% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: var(--spacing-sm);
+      position: relative;
+    }
+
+    .profile-card {
+      background: rgba(18, 18, 18, 0.75);
+      backdrop-filter: blur(8px);
+      width: 100%;
+      max-width: 550px;
+      padding: var(--spacing-lg) var(--spacing-lg);
+      border-radius: 20px;
+      border: 1px solid rgba(94, 139, 255, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .profile-card::before {
+      content: '';
+      position: absolute;
+      bottom: -80px;
+      right: -80px;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(94, 139, 255, 0.2) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .avatar-wrapper {
+      display: flex;
+      justify-content: center;
+      margin-bottom: var(--spacing-md);
+    }
+    .avatar {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--color-accent);
+      transition: var(--transition-base);
+      cursor: pointer;
+    }
+    .avatar:hover {
+      transform: scale(1.12);
+      box-shadow: 0 0 25px rgba(94, 139, 255, 0.5);
+    }
+
+    .card-title {
+      font-size: 28px;
+      font-weight: 500;
+      color: var(--color-text-primary);
+      text-align: center;
+      margin-bottom: var(--spacing-lg);
+      position: relative;
+      padding-bottom: 8px;
+    }
+    .card-title::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 0;
+      width: 60px;
+      height: 3px;
+      background-color: var(--color-accent);
+      border-radius: 2px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px 24px;
+    }
+
+    .info-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      transition: var(--transition-base);
+      position: relative;
+      z-index: 1;
+    }
+
+    .info-item:hover {
+      background-color: var(--color-hover-bg);
+      transform: translateY(-2px);
+      box-shadow: 0 0 0 1px var(--color-hover-border);
+    }
+
+    .info-label {
+      font-size: 14px;
+      color: var(--color-text-secondary);
+      font-weight: 400;
+    }
+
+    .info-value {
+      font-size: 17px;
+      color: var(--color-text-primary);
+      font-weight: 400;
+      transition: var(--transition-base);
+    }
+
+    .github-link {
+      color: var(--color-accent);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .github-link:hover {
+      color: #8eb0ff;
+      text-shadow: 0 0 8px rgba(94, 139, 255, 0.5);
+    }
+
+    /* 头像放大模态框 */
+    .avatar-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.85);
+      z-index: 9999;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .avatar-modal.show {
+      display: flex;
+    }
+
+    .avatar-modal__img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 12px;
+      box-shadow: 0 0 50px rgba(94, 139, 255, 0.3);
+      animation: scaleIn 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes scaleIn {
+      from { transform: scale(0.8); }
+      to { transform: scale(1); }
+    }
+
+    @media (max-width: 500px) {
+      .info-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .card-title {
+        font-size: 24px;
+      }
+      .avatar {
+        width: 90px;
+        height: 90px;
+      }
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --color-bg-card: #121212;
+        --color-bg-body: #0a0a0a;
+        --color-text-primary: #ffffff;
+        --color-text-secondary: #cccccc;
+        --color-accent: #82aaff;
+        --color-hover-bg: rgba(130, 170, 255, 0.15);
+        --color-hover-border: rgba(130, 170, 255, 0.5);
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="bg-container" id="bgContainer"></div>
+
+<div class="profile-card">
+  <div class="avatar-wrapper">
+    <img src="sls.png" alt="孙路胜头像" class="avatar" id="avatarImg">
+  </div>
+
+  <h1 class="card-title">个人信息</h1>
+
+  <div class="info-grid">
+    <div class="info-item">
+      <span class="info-label">姓名</span>
+      <span class="info-value">孙路胜</span>
+    </div>
+    <div class="info-item">
+      <span class="info-label">年龄</span>
+      <span class="info-value">19</span>
+    </div>
+    <div class="info-item">
+      <span class="info-label">电话</span>
+      <span class="info-value">18603856969</span>
+    </div>
+    <div class="info-item">
+      <span class="info-label">地址</span>
+      <span class="info-value">河南工业大学</span>
+    </div>
+    <div class="info-item">
+      <span class="info-label">邮箱</span>
+      <span class="info-value">sls@example.com</span>
+    </div>
+    <div class="info-item">
+      <span class="info-label">GitHub</span>
+      <a href="https://github.com/sls-37" target="_blank" rel="noopener noreferrer" class="info-value github-link">
+        <i class="fab fa-github"></i>
+        sls-37
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- 头像放大模态框 -->
+<div class="avatar-modal" id="avatarModal">
+  <img src="" alt="放大头像" class="avatar-modal__img" id="modalImg">
+</div>
+
+<script>
+  // ========== 动态粒子背景 ==========
+  const bgContainer = document.getElementById('bgContainer');
+  const particleCount = 50; // 粒子数量
+
+  function createParticles() {
+    for (let i = 0; i < particleCount; i++) {
+      const particle = document.createElement('div');
+      particle.classList.add('particle');
+
+      // 1. 随机尺寸
+      const size = Math.random() * 17 + 8;
+      particle.style.width = `${size}px`;
+      particle.style.height = `${size}px`;
+
+      // 2. 随机水平位置（0-100vw）
+      particle.style.left = `${Math.random() * 100}vw`;
+
+      // 3. 核心修复：随机动画时长（8-20秒）
+      const duration = Math.random() * 12 + 8;
+      particle.style.animationDuration = `${duration}s`;
+
+      // 4. 核心修复：随机延迟（0-10秒）
+      // 这一步确保粒子不是同时启动，瞬间分散布局
+      particle.style.animationDelay = `${Math.random() * 10}s`;
+
+      bgContainer.appendChild(particle);
+    }
+  }
+
+  createParticles();
+
+  // ========== 头像点击放大 ==========
+  const avatarImg = document.getElementById('avatarImg');
+  const avatarModal = document.getElementById('avatarModal');
+  const modalImg = document.getElementById('modalImg');
+
+  avatarImg.addEventListener('click', () => {
+    modalImg.src = avatarImg.src;
+    avatarModal.classList.add('show');
+  });
+
+  avatarModal.addEventListener('click', () => {
+    avatarModal.classList.remove('show');
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && avatarModal.classList.contains('show')) {
+      avatarModal.classList.remove('show');
+    }
+  });
+</script>
+</body>
+</html>
